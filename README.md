@@ -1,93 +1,56 @@
-# Sentiment Analysis Web App (Flask + Machine Learning)
+# Movie Review Sentiment Classifier
 
-This project is a **web-based Sentiment Analysis Application** built using **Flask**, **Python**, and a **Machine Learning model** trained to classify text as *Positive* or *Negative*.  
-Users can enter a review in the web interface, and the model predicts the sentiment in real time.
+A web app that reads a movie review and predicts whether it is **positive** or **negative**.
+Built with Python, scikit-learn and Flask.
 
----
+## Results
 
-## 🚀 Features
-- ✔ Real-time sentiment prediction  
-- ✔ Clean Flask-based web interface  
-- ✔ Preprocessing: stopword removal, lowercasing, regex cleaning  
-- ✔ ML model trained and saved using `joblib`  
-- ✔ Works with vectorizer (`vectorizer.pkl`) + model (`model.pkl`)  
+Trained on the IMDB 50K Movie Reviews dataset (80% train / 20% test).
 
----
+| Model | Accuracy | F1 |
+|---|---|---|
+| Logistic Regression | XX.X% | XX.X% |
+| Multinomial Naive Bayes | XX.X% | XX.X% |
+| Linear SVM | XX.X% | XX.X% |
 
-## 📁 Project Structure
-project-folder/
-│
-├── app.py # Flask backend
-├── model.pkl # Trained ML model
-├── vectorizer.pkl # TF-IDF/CountVectorizer object
-├── templates/
-│ └── index.html # Frontend UI
-└── README.md # Documentation
+(Replace XX.X with the numbers printed by `train_model.py`.)
 
+## How it works
 
+1. Clean the text: lowercase, remove symbols and numbers, remove stopwords.
+2. Turn text into numbers with TF-IDF (top 5000 words).
+3. A trained classifier predicts the sentiment.
+4. Flask shows the result on a web page.
 
----
+## Run it on your computer
 
-## 🧰 Technologies Used
-- **Python**
-- **Flask**
-- **Scikit-learn**
-- **NLTK**
-- **Joblib**
-- **HTML (Jinja2 templates)**
-
----
-
-## 🛠 Installation & Setup
-
-### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-2️⃣ Create a Virtual Environment (Optional but recommended)
-bash
-Copy code
-python -m venv venv
-source venv/bin/activate      # Mac/Linux
-venv\Scripts\activate         # Windows
-3️⃣ Install Dependencies
-bash
-Copy code
+git clone https://github.com/Sakshisen12/movie-review-sentiment-classifier.git
+cd movie-review-sentiment-classifier
 pip install -r requirements.txt
-If you don't have a requirements file, install manually:
-
-bash
-Copy code
-pip install flask nltk scikit-learn joblib
-4️⃣ Download NLTK Stopwords
-(Already included in app.py but safe to run once)
-
-python
-Copy code
-import nltk
-nltk.download('stopwords')
-5️⃣ Run the Flask App
-bash
-Copy code
 python app.py
-The server will start at:
+```
 
-cpp
-Copy code
-http://127.0.0.1:5000
-🧠 How It Works
-User enters a review in the website.
+Open http://127.0.0.1:5000 in your browser.
 
-The input text is cleaned:
+## Train the model again
 
-Lowercase
+1. Download `IMDB Dataset.csv` from Kaggle (50K Movie Reviews) and put it in this folder.
+2. Run:
 
-Remove punctuation
+```bash
+python train_model.py
+```
 
-Remove stopwords
+This compares three models, prints the results, and saves the best one as `model.pkl` and `vectorizer.pkl`.
 
-Text is converted into numerical form using vectorizer.pkl.
+## Files
 
-The ML model (model.pkl) predicts sentiment.
+- `app.py` - Flask web app
+- `train_model.py` - trains and compares models
+- `templates/index.html` - web page
+- `model.pkl`, `vectorizer.pkl` - saved model and TF-IDF vectorizer
 
-Result is shown on the webpage
+## Tech
+
+Python, Flask, scikit-learn, NLTK, pandas, joblib
